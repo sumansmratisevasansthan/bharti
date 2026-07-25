@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>सुमन स्मृति सेवा संस्थान - सर्वेयर भर्ती</title>
+<style>
+    :root {
+        --header-gradient: linear-gradient(135deg, #0052D4 0%, #4364F7 50%, #6FB1FC 100%);
+        --brand-green: #059669;
+        --brand-yellow: #facc15;
+        --brand-red: #dc2626;
+        --bg-light: #f0fdf4;
+    }
+    
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: linear-gradient(180deg, #e0f2fe 0%, #f0fdf4 100%);
+        color: #1e293b;
+    }
+
+    .main-wrapper {
+        max-width: 900px;
+        margin: 15px auto;
+        background: #ffffff;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.18);
+        border: 3px solid #60a5fa;
+    }
+
+    /* COLOURFUL HEADER (NO BLACK) */
+    .top-header {
+        background: var(--header-gradient);
+        color: white;
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        border-bottom: 5px solid var(--brand-yellow);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .header-logo-title {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .header-logo-title img {
+        width: 75px;
+        height: 75px;
+        border-radius: 50%;
+        background: white;
+        padding: 3px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .header-text h1 {
+        margin: 0;
+        font-size: 24px;
+        color: #ffffff;
+        text-shadow: 1px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .header-text h3 {
+        margin: 4px 0 0 0;
+        font-size: 15px;
+        color: #fef08a;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+
+    .header-text p {
+        margin: 3px 0 0 0;
+        font-size: 12px;
+        color: #e0f2fe;
+        font-weight: 600;
+    }
+
+    .contact-badge {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .contact-btn {
+        background: #16a34a;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 25px;
+        font-weight: bold;
+        font-size: 13px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        transition: transform 0.2s;
+    }
+
+    .contact-btn:hover {
+        transform: scale(1.05);
+    }
+
+    .contact-btn.red {
+        background: #e11d48;
+    }
+
+    /* COLOURFUL BANNERS */
+    .banner-sub {
+        background: linear-gradient(90deg, #dc2626, #f97316);
+        color: white;
+        text-align: center;
+        padding: 8px;
+        font-size: 18px;
+        font-weight: 800;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .recruitment-banner {
+        background: linear-gradient(90deg, #1e40af, #3b82f6);
+        color: #ffffff;
+        text-align: center;
+        padding: 12px;
+        font-weight: 900;
+        font-size: 20px;
+        letter-spacing: 1px;
+    }
+
+    /* JOB SALARY CARDS */
+    .job-cards-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 20px;
+        background: #f0fdf4;
+        justify-content: center;
+    }
+
+    .job-card {
+        flex: 1;
+        min-width: 280px;
+        background: #ffffff;
+        border: 3px solid #16a34a;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 6px 15px rgba(22, 163, 74, 0.15);
+    }
+
+    .job-card-header {
+        background: #16a34a;
+        color: white;
+        padding: 10px;
+        text-align: center;
+        font-weight: bold;
+        font-size: 16px;
+    }
+
+    .job-card.supervisor {
+        border-color: #2563eb;
+    }
+    .job-card.supervisor .job-card-header {
+        background: #2563eb;
+    }
+
+    .salary-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+    }
+
+    .salary-table td {
+        padding: 8px 12px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .salary-table tr:nth-child(even) {
+        background: #f8fafc;
+    }
+
+    .total-salary {
+        background: linear-gradient(90deg, #facc15, #f59e0b);
+        color: #000;
+        text-align: center;
+        padding: 10px;
+        font-weight: 900;
+        font-size: 18px;
+    }
+
+    /* FORM SECTION */
+    .form-title-bar {
+        background: linear-gradient(90deg, #0284c7, #0369a1);
+        color: #ffffff;
+        text-align: center;
+        padding: 12px;
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .application-form {
+        padding: 22px;
+        background: #ffffff;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 16px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .form-group label {
+        font-size: 13px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 6px;
+    }
+
+    .form-group label span {
+        color: var(--brand-red);
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+        padding: 11px;
+        border: 2px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 14px;
+        outline: none;
+        background: #f8fafc;
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+        border-color: #2563eb;
+        background: #fff;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+
+    .checkbox-group {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin: 18px 0;
+        font-size: 13px;
+        font-weight: 600;
+        color: #334155;
+    }
+
+    .submit-btn {
+        width: 100%;
+        background: linear-gradient(90deg, #16a34a, #15803d);
+        color: white;
+        padding: 15px;
+        border: none;
+        border-radius: 10px;
+        font-size: 19px;
+        font-weight: 800;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 6px 20px rgba(22, 163, 74, 0.3);
+        transition: all 0.2s;
+    }
+
+    .submit-btn:hover {
+        background: linear-gradient(90deg, #15803d, #166534);
+        transform: translateY(-2px);
+    }
+
+    /* VIRAL SHARE BOX */
+    .viral-share-box {
+        background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%);
+        border: 2px dashed #0284c7;
+        padding: 16px;
+        border-radius: 12px;
+        text-align: center;
+        margin-top: 22px;
+    }
+
+    .viral-share-box h4 {
+        margin: 0 0 10px 0;
+        color: #0369a1;
+        font-size: 15px;
+    }
+
+    .share-btns {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .share-btn {
+        padding: 10px 18px;
+        border-radius: 25px;
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 13px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    .share-btn.wa { background: #25D366; }
+    .share-btn.fb { background: #1877F2; }
+
+    /* FOOTER INFO */
+    .footer-info {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        background: #f8fafc;
+        padding: 18px;
+        border-top: 2px solid #e2e8f0;
+        text-align: center;
+        font-size: 12px;
+        gap: 12px;
+        color: #334155;
+    }
+
+    @media (max-width: 600px) {
+        .top-header { text-align: center; justify-content: center; }
+        .header-logo-title { flex-direction: column; }
+        .contact-badge { margin-top: 12px; flex-direction: row; }
+    }
+</style>
+</head>
+<body>
+
+<div class="main-wrapper">
+
+    <!-- COLOURFUL TOP HEADER -->
+    <div class="top-header">
+        <div class="header-logo-title">
+            <img src="logo2.png.png" alt="Logo" onerror="this.src='https://via.placeholder.com/75'">
+            <div class="header-text">
+                <h1>सुमन स्मृति सेवा संस्थान</h1>
+                <h3>महिला स्वास्थ्य सर्वे एवं जनजागरूकता अभियान</h3>
+                <p>❀ सेवा • समर्पण • समाज उत्थान ❀</p>
+            </div>
+        </div>
+        <div class="contact-badge">
+            <a href="tel:9369633886" class="contact-btn">📞 9369633886</a>
+            <a href="https://wa.me/919369633886" class="contact-btn red">💬 9369633886</a>
+        </div>
+    </div>
+
+    <!-- BANNER -->
+    <div class="banner-sub">महिला एवं पुरुष अभ्यर्थियों से आवेदन आमंत्रित हैं!</div>
+    <div class="recruitment-banner">
+        सर्वेयर (फॉर्म + दवा वितरण) की भर्ती
+    </div>
+
+    <!-- JOB SALARY CARDS -->
+    <div class="job-cards-container">
+        <!-- CARD 1 -->
+        <div class="job-card">
+            <div class="job-card-header">पद : सर्वेयर (फॉर्म + दवा वितरण)</div>
+            <table class="salary-table">
+                <tr><td>Basic (बेसिक)</td><td><b>₹10,000/-</b></td></tr>
+                <tr><td>T.A. (यात्रा भत्ता)</td><td><b>₹6,000/-</b></td></tr>
+                <tr><td>D.A. (महंगाई भत्ता)</td><td><b>₹2,000/-</b></td></tr>
+            </table>
+            <div class="total-salary">कुल वेतन: ₹18,000/- प्रति माह</div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="job-card supervisor">
+            <div class="job-card-header">पद : सर्वेयर सुपरवाइजर (टीम लीडर)</div>
+            <table class="salary-table">
+                <tr><td>Basic (बेसिक)</td><td><b>₹15,000/-</b></td></tr>
+                <tr><td>T.A. (यात्रा भत्ता)</td><td><b>₹10,000/-</b></td></tr>
+                <tr><td>D.A. (महंगाई भत्ता)</td><td><b>₹5,000/-</b></td></tr>
+            </table>
+            <div class="total-salary" style="background: linear-gradient(90deg, #fef08a, #facc15);">कुल वेतन: ₹30,000/- प्रति माह</div>
+        </div>
+    </div>
+
+    <!-- FORM HEADER -->
+    <div class="form-title-bar">ONLINE APPLICATION FORM</div>
+
+    <!-- ONLINE FORM -->
+    <form class="application-form" id="surveyForm" action="https://formsubmit.co/sumansmratisevasansthan@gmail.com" method="POST" enctype="multipart/form-data">
+        
+        <input type="hidden" name="_subject" value="नया सर्वेयर भर्ती आवेदन!">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>1. पूरा नाम <span>*</span></label>
+                <input type="text" name="पूरा नाम" id="fullName" required placeholder="अपना पूरा नाम दर्ज करें">
+            </div>
+
+            <div class="form-group">
+                <label>2. मोबाइल नंबर <span>*</span></label>
+                <input type="tel" name="मोबाइल नंबर" id="mobileNo" pattern="[0-9]{10}" maxlength="10" required placeholder="मोबाइल नंबर दर्ज करें">
+            </div>
+
+            <div class="form-group">
+                <label>3. WhatsApp नंबर <span>*</span></label>
+                <input type="tel" name="व्हाट्सएप नंबर" id="whatsappNo" pattern="[0-9]{10}" maxlength="10" required placeholder="WhatsApp नंबर दर्ज करें">
+            </div>
+
+            <div class="form-group">
+                <label>4. पद के लिए आवेदन <span>*</span></label>
+                <select name="आवेदन पद" id="postType" required>
+                    <option value="">-- पद चुनें --</option>
+                    <option value="सर्वेयर (फॉर्म + दवा वितरण)">सर्वेयर (वेतन: ₹18,000)</option>
+                    <option value="सर्वेयर सुपरवाइजर">सर्वेयर सुपरवाइजर (वेतन: ₹30,000)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>5. जिला <span>*</span></label>
+                <input type="text" name="जिला" id="district" required placeholder="जिला चुनें/लिखें">
+            </div>
+
+            <div class="form-group">
+                <label>6. ब्लॉक / तहसील <span>*</span></label>
+                <input type="text" name="ब्लॉक तहसील" id="block" required placeholder="ब्लॉक / तहसील चुनें">
+            </div>
+
+            <div class="form-group">
+                <label>7. शैक्षिक योग्यता <span>*</span></label>
+                <select name="शैक्षिक योग्यता" required>
+                    <option value="">-- योग्यता चुनें --</option>
+                    <option value="10th Pass">10वीं पास</option>
+                    <option value="12th Pass">12वीं पास</option>
+                    <option value="Graduation">स्नातक (Graduation)</option>
+                    <option value="Post Graduation">परास्नातक (Post Graduation)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>8. अनुभव (वर्ष में)</label>
+                <input type="text" name="अनुभव" placeholder="अनुभव दर्ज करें (यदि हो)">
+            </div>
+
+            <div class="form-group">
+                <label>9. वर्तमान कार्य</label>
+                <input type="text" name="वर्तमान कार्य" placeholder="वर्तमान कार्य का विवरण दें">
+            </div>
+
+            <div class="form-group full-width">
+                <label>10. पूरा पता <span>*</span></label>
+                <textarea name="पूरा पता" id="fullAddress" rows="2" required placeholder="पूरा पता दर्ज करें"></textarea>
+            </div>
+
+            <!-- FILE UPLOADS -->
+            <div class="form-group">
+                <label>11. फोटो अपलोड करें <span>*</span></label>
+                <input type="file" name="आवेदक फोटो" accept="image/*" required>
+            </div>
+
+            <div class="form-group">
+                <label>12. आधार कार्ड अपलोड करें <span>*</span></label>
+                <input type="file" name="आधार कार्ड" accept="image/*,application/pdf" required>
+            </div>
+
+            <div class="form-group">
+                <label>13. अन्य दस्तावेज (यदि कोई हो)</label>
+                <input type="file" name="अन्य दस्तावेज" accept="image/*,application/pdf">
+            </div>
+        </div>
+
+        <div class="checkbox-group">
+            <input type="checkbox" id="declaration" required>
+            <label for="declaration">मैं घोषणा करता/करती हूँ कि उपर्युक्त सभी जानकारी सही है। कोई भी जानकारी गलत पाई जाने पर मेरा आवेदन रद्द किया जा सकता है।</label>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            🚀 ऑनलाइन आवेदन सबमिट करें
+        </button>
+
+        <div class="viral-share-box">
+            <h4>📢 इस भर्ती विज्ञापन को दूसरों के साथ शेयर करें:</h4>
+            <div class="share-btns">
+                <a href="https://api.whatsapp.com/send?text=🚨%20सुमन%20स्मृति%20सेवा%20संस्थान%20में%20सर्वेयर%20व%20सुपरवाइजर%20की%20बंपर%20भर्ती!%20वेतन%20₹18,000%20से%20₹30,000।%20अभी%20ऑनलाइन%20आवेदन%20करें:%20" target="_blank" class="share-btn wa">WhatsApp पर शेयर करें</a>
+                <a href="https://www.facebook.com/sharer/sharer.php" target="_blank" class="share-btn fb">Facebook पर शेयर करें</a>
+            </div>
+        </div>
+    </form>
+
+    <!-- FOOTER INFO -->
+    <div class="footer-info">
+        <div><b>Call Us:</b><br>📞 9369633886 (सुबह 9:00 से शाम 6:00)</div>
+        <div><b>WhatsApp Us:</b><br>💬 9369633886 (24x7 उपलब्ध)</div>
+        <div><b>हमारा कार्यालय:</b><br>📍 429/243, कपिल विहार, मोज्जम नगर, लखनऊ, उ.प्र. - 226003</div>
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT FOR WHATSAPP ALERT -->
+<script>
+document.getElementById('surveyForm').addEventListener('submit', function(e) {
+    const name = document.getElementById('fullName').value;
+    const mobile = document.getElementById('mobileNo').value;
+    const post = document.getElementById('postType').value;
+    const district = document.getElementById('district').value;
+    const block = document.getElementById('block').value;
+
+    const adminWhatsApp = "919369633886";
+    const message = `🚨 *नया भर्ती आवेदन प्राप्त हुआ!* %0A%0A` +
+                    `👤 *नाम:* ${name}%0A` +
+                    `📱 *मोबाइल:* ${mobile}%0A` +
+                    `💼 *पद:* ${post}%0A` +
+                    `📍 *जिला:* ${district}%0A` +
+                    `🏙️ *ब्लॉक/तहसील:* ${block}%0A%0A` +
+                    `_यह मैसेज वेबसाइट से ऑनलाइन फॉर्म भरने पर स्वतः भेजा गया है।_`;
+
+    window.open(`https://wa.me/${adminWhatsApp}?text=${message}`, '_blank');
+});
+</script>
+
+</body>
+</html>
